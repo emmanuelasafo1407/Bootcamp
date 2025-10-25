@@ -55,7 +55,6 @@ import {
   FileDown,
   Trash2,
   AlertCircle,
-  BarChart,
   Wind,
 } from "lucide-react";
 
@@ -349,7 +348,7 @@ export default function SensorViewDashboard() {
                 <Table>
                     <TableHeader className="sticky top-0 bg-background z-10">
                         <TableRow>
-                            <TableHead>Date & Time</TableHead>
+                            <TableHead>Date &amp; Time</TableHead>
                             <TableHead className="text-right">Temp. (°C)</TableHead>
                             <TableHead className="text-right">Humidity (%)</TableHead>
                             <TableHead className="text-right">Soil Moisture (%)</TableHead>
@@ -397,3 +396,5 @@ export default function SensorViewDashboard() {
     </main>
   );
 }
+
+    
