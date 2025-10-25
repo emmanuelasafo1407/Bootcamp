@@ -25,10 +25,8 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
 } from "@/components/ui/chart";
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -58,20 +56,21 @@ import {
   Trash2,
   AlertCircle,
   BarChart,
+  Wind,
 } from "lucide-react";
 
 const chartConfig = {
   temperature: {
     label: "Temp",
-    color: "hsl(var(--primary))",
+    color: "hsl(var(--chart-1))",
   },
   humidity: {
     label: "Humidity",
-    color: "hsl(var(--accent))",
+    color: "hsl(var(--chart-2))",
   },
   soil_moisture_percent: {
-    label: "Soil Moisture %",
-    color: "hsl(var(--primary))",
+    label: "Soil Moisture",
+    color: "hsl(var(--chart-1))",
   },
 };
 
@@ -167,15 +166,15 @@ export default function SensorViewDashboard() {
       <main className="p-4 md:p-8 space-y-6">
         <Skeleton className="h-10 w-1/4" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <Skeleton className="h-48 w-full rounded-full lg:rounded-xl" />
-            <Skeleton className="h-48 w-full rounded-full lg:rounded-xl" />
-            <Skeleton className="h-48 w-full rounded-full lg:rounded-xl" />
+            <Skeleton className="h-40 w-full rounded-lg" />
+            <Skeleton className="h-40 w-full rounded-lg" />
+            <Skeleton className="h-40 w-full rounded-lg" />
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-            <Skeleton className="h-80 w-full" />
-            <Skeleton className="h-80 w-full" />
+            <Skeleton className="h-80 w-full rounded-lg" />
+            <Skeleton className="h-80 w-full rounded-lg" />
         </div>
-        <Skeleton className="h-96 w-full" />
+        <Skeleton className="h-96 w-full rounded-lg" />
       </main>
     );
   }
@@ -195,7 +194,7 @@ export default function SensorViewDashboard() {
   return (
     <main className="p-4 md:p-8">
       <header className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <h1 className="text-3xl font-bold tracking-tight text-primary">SensorView Dashboard</h1>
+        <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-primary to-purple-500 text-transparent bg-clip-text">SensorView Dashboard</h1>
         <div className="flex items-center gap-2">
           <Popover>
             <PopoverTrigger asChild>
@@ -239,20 +238,47 @@ export default function SensorViewDashboard() {
       </header>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-8">
-        <Card className="flex flex-col items-center justify-center p-6 aspect-square rounded-full shadow-lg border-4 border-primary/20">
-            <Thermometer size={48} className="text-primary" />
-            <p className="text-5xl font-bold mt-4">{latestReading?.temperature.toFixed(1) ?? 'N/A'}&deg;C</p>
-            <p className="text-muted-foreground mt-2">Temperature</p>
+        <Card className="p-6 relative overflow-hidden">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Temperature</p>
+              <p className="text-4xl font-bold mt-2">{latestReading?.temperature.toFixed(1) ?? 'N/A'}&deg;C</p>
+            </div>
+            <div className="p-3 bg-primary/10 rounded-full">
+              <Thermometer className="text-primary" />
+            </div>
+          </div>
+          <div className="absolute -bottom-8 -right-8 opacity-10">
+            <Thermometer size={120} className="text-primary" />
+          </div>
         </Card>
-        <Card className="flex flex-col items-center justify-center p-6 aspect-square rounded-full shadow-lg border-4 border-primary/20">
-            <Droplets size={48} className="text-primary" />
-            <p className="text-5xl font-bold mt-4">{latestReading?.humidity.toFixed(1) ?? 'N/A'}%</p>
-            <p className="text-muted-foreground mt-2">Humidity</p>
+        <Card className="p-6 relative overflow-hidden">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Humidity</p>
+              <p className="text-4xl font-bold mt-2">{latestReading?.humidity.toFixed(1) ?? 'N/A'}%</p>
+            </div>
+            <div className="p-3 bg-primary/10 rounded-full">
+              <Droplets className="text-primary" />
+            </div>
+          </div>
+           <div className="absolute -bottom-8 -right-8 opacity-10">
+            <Droplets size={120} className="text-primary" />
+          </div>
         </Card>
-        <Card className="flex flex-col items-center justify-center p-6 aspect-square rounded-full shadow-lg border-4 border-primary/20">
-            <BarChart size={48} className="text-primary" />
-            <p className="text-5xl font-bold mt-4">{latestReading?.soil_moisture_percent.toFixed(1) ?? 'N/A'}%</p>
-            <p className="text-muted-foreground mt-2">Soil Moisture</p>
+        <Card className="p-6 relative overflow-hidden">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Soil Moisture</p>
+              <p className="text-4xl font-bold mt-2">{latestReading?.soil_moisture_percent.toFixed(1) ?? 'N/A'}%</p>
+            </div>
+            <div className="p-3 bg-primary/10 rounded-full">
+              <Wind className="text-primary" />
+            </div>
+          </div>
+           <div className="absolute -bottom-8 -right-8 opacity-10">
+            <Wind size={120} className="text-primary" />
+          </div>
         </Card>
       </div>
 
@@ -264,25 +290,25 @@ export default function SensorViewDashboard() {
             </CardHeader>
             <CardContent>
                 <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
-                  <AreaChart data={chartData}>
+                  <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                       <defs>
                           <linearGradient id="colorTemp" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="var(--color-temperature)" stopOpacity={0.8}/>
+                              <stop offset="5%" stopColor="var(--color-temperature)" stopOpacity={0.4}/>
                               <stop offset="95%" stopColor="var(--color-temperature)" stopOpacity={0}/>
                           </linearGradient>
                           <linearGradient id="colorHum" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="var(--color-humidity)" stopOpacity={0.8}/>
+                              <stop offset="5%" stopColor="var(--color-humidity)" stopOpacity={0.4}/>
                               <stop offset="95%" stopColor="var(--color-humidity)" stopOpacity={0}/>
                           </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} />
-                      <YAxis yAxisId="left" unit="°C" stroke="hsl(var(--primary))" />
-                      <YAxis yAxisId="right" orientation="right" unit="%" stroke="hsl(var(--accent))" />
-                      <Tooltip content={<ChartTooltipContent />} />
-                      <Legend content={<ChartLegendContent />} />
-                      <Area yAxisId="left" type="monotone" dataKey="temperature" name="Temp" stroke="var(--color-temperature)" fill="url(#colorTemp)" />
-                      <Area yAxisId="right" type="monotone" dataKey="humidity" name="Humidity" stroke="var(--color-humidity)" fill="url(#colorHum)" />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} tickLine={false} axisLine={false} />
+                      <YAxis yAxisId="left" unit="°C" stroke="hsl(var(--chart-1))" tickLine={false} axisLine={false} />
+                      <YAxis yAxisId="right" orientation="right" unit="%" stroke="hsl(var(--chart-2))" tickLine={false} axisLine={false} />
+                      <Tooltip content={<ChartTooltipContent indicator="dot" />} />
+                      <Legend />
+                      <Area yAxisId="left" type="natural" dataKey="temperature" name="Temp" strokeWidth={2} stroke="var(--color-temperature)" fill="url(#colorTemp)" />
+                      <Area yAxisId="right" type="natural" dataKey="humidity" name="Humidity" strokeWidth={2} stroke="var(--color-humidity)" fill="url(#colorHum)" />
                   </AreaChart>
                 </ChartContainer>
             </CardContent>
@@ -294,19 +320,19 @@ export default function SensorViewDashboard() {
              </CardHeader>
              <CardContent>
                 <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
-                   <AreaChart data={chartData}>
+                   <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                        <defs>
                           <linearGradient id="colorSoil" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="var(--color-soil_moisture_percent)" stopOpacity={0.8}/>
+                              <stop offset="5%" stopColor="var(--color-soil_moisture_percent)" stopOpacity={0.4}/>
                               <stop offset="95%" stopColor="var(--color-soil_moisture_percent)" stopOpacity={0}/>
                           </linearGradient>
                        </defs>
-                       <CartesianGrid strokeDasharray="3 3" />
-                       <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} />
-                       <YAxis unit="%" />
-                       <Tooltip content={<ChartTooltipContent />} />
-                       <Legend content={<ChartLegendContent />} />
-                       <Area type="monotone" dataKey="soil_moisture_percent" name="Soil Moisture %" stroke="var(--color-soil_moisture_percent)" fill="url(#colorSoil)" />
+                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                       <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} tickLine={false} axisLine={false} />
+                       <YAxis unit="%" tickLine={false} axisLine={false} />
+                       <Tooltip content={<ChartTooltipContent indicator="dot" />} />
+                       <Legend />
+                       <Area type="natural" dataKey="soil_moisture_percent" name="Soil Moisture" strokeWidth={2} stroke="var(--color-soil_moisture_percent)" fill="url(#colorSoil)" />
                    </AreaChart>
                 </ChartContainer>
              </CardContent>
@@ -319,9 +345,9 @@ export default function SensorViewDashboard() {
             <CardDescription>Displaying {filteredData.length} of {allData.length} total readings.</CardDescription>
         </CardHeader>
         <CardContent>
-            <div className="relative h-[400px] overflow-auto">
+            <div className="relative h-[400px] overflow-auto border rounded-md">
                 <Table>
-                    <TableHeader className="sticky top-0 bg-background">
+                    <TableHeader className="sticky top-0 bg-background z-10">
                         <TableRow>
                             <TableHead>Date & Time</TableHead>
                             <TableHead className="text-right">Temp. (°C)</TableHead>
@@ -335,10 +361,10 @@ export default function SensorViewDashboard() {
                             filteredData.map(d => (
                                 <TableRow key={d.timestamp}>
                                     <TableCell>{format(new Date(d.datetime), 'PPpp')}</TableCell>
-                                    <TableCell className="text-right">{d.temperature.toFixed(2)}</TableCell>
-                                    <TableCell className="text-right">{d.humidity.toFixed(2)}</TableCell>
-                                    <TableCell className="text-right">{d.soil_moisture_percent.toFixed(2)}</TableCell>
-                                    <TableCell className="text-right">{d.soil_moisture_raw}</TableCell>
+                                    <TableCell className="text-right font-mono">{d.temperature.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-mono">{d.humidity.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-mono">{d.soil_moisture_percent.toFixed(2)}</TableCell>
+                                    <TableCell className="text-right font-mono">{d.soil_moisture_raw}</TableCell>
                                 </TableRow>
                             ))
                         ) : (
