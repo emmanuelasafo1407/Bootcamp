@@ -60,6 +60,21 @@ import {
   BarChart,
 } from "lucide-react";
 
+const chartConfig = {
+  temperature: {
+    label: "Temp",
+    color: "hsl(var(--primary))",
+  },
+  humidity: {
+    label: "Humidity",
+    color: "hsl(var(--accent))",
+  },
+  soil_moisture_percent: {
+    label: "Soil Moisture %",
+    color: "hsl(var(--primary))",
+  },
+};
+
 export default function SensorViewDashboard() {
   const [allData, setAllData] = useState<SensorData[]>([]);
   const [filteredData, setFilteredData] = useState<SensorData[]>([]);
@@ -248,28 +263,28 @@ export default function SensorViewDashboard() {
                 <CardDescription>Last {chartData.length} readings</CardDescription>
             </CardHeader>
             <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                    <AreaChart data={chartData}>
-                        <defs>
-                            <linearGradient id="colorTemp" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                                <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                            </linearGradient>
-                            <linearGradient id="colorHum" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(var(--accent))" stopOpacity={0.8}/>
-                                <stop offset="95%" stopColor="hsl(var(--accent))" stopOpacity={0}/>
-                            </linearGradient>
-                        </defs>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} />
-                        <YAxis yAxisId="left" unit="°C" stroke="hsl(var(--primary))" />
-                        <YAxis yAxisId="right" orientation="right" unit="%" stroke="hsl(var(--accent))" />
-                        <Tooltip content={<ChartTooltipContent />} />
-                        <Legend />
-                        <Area yAxisId="left" type="monotone" dataKey="temperature" name="Temp" stroke="hsl(var(--primary))" fill="url(#colorTemp)" />
-                        <Area yAxisId="right" type="monotone" dataKey="humidity" name="Humidity" stroke="hsl(var(--accent))" fill="url(#colorHum)" />
-                    </AreaChart>
-                </ResponsiveContainer>
+                <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+                  <AreaChart data={chartData}>
+                      <defs>
+                          <linearGradient id="colorTemp" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="var(--color-temperature)" stopOpacity={0.8}/>
+                              <stop offset="95%" stopColor="var(--color-temperature)" stopOpacity={0}/>
+                          </linearGradient>
+                          <linearGradient id="colorHum" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="var(--color-humidity)" stopOpacity={0.8}/>
+                              <stop offset="95%" stopColor="var(--color-humidity)" stopOpacity={0}/>
+                          </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} />
+                      <YAxis yAxisId="left" unit="°C" stroke="hsl(var(--primary))" />
+                      <YAxis yAxisId="right" orientation="right" unit="%" stroke="hsl(var(--accent))" />
+                      <Tooltip content={<ChartTooltipContent />} />
+                      <Legend content={<ChartLegendContent />} />
+                      <Area yAxisId="left" type="monotone" dataKey="temperature" name="Temp" stroke="var(--color-temperature)" fill="url(#colorTemp)" />
+                      <Area yAxisId="right" type="monotone" dataKey="humidity" name="Humidity" stroke="var(--color-humidity)" fill="url(#colorHum)" />
+                  </AreaChart>
+                </ChartContainer>
             </CardContent>
          </Card>
          <Card>
@@ -278,21 +293,22 @@ export default function SensorViewDashboard() {
                  <CardDescription>Last {chartData.length} readings (%)</CardDescription>
              </CardHeader>
              <CardContent>
-                <ResponsiveContainer width="100%" height={300}>
-                     <AreaChart data={chartData}>
-                         <defs>
-                            <linearGradient id="colorSoil" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                                <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                            </linearGradient>
-                         </defs>
-                         <CartesianGrid strokeDasharray="3 3" />
-                         <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} />
-                         <YAxis unit="%" />
-                         <Tooltip content={<ChartTooltipContent />} />
-                         <Area type="monotone" dataKey="soil_moisture_percent" name="Soil Moisture %" stroke="hsl(var(--primary))" fill="url(#colorSoil)" />
-                     </AreaChart>
-                </ResponsiveContainer>
+                <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+                   <AreaChart data={chartData}>
+                       <defs>
+                          <linearGradient id="colorSoil" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="var(--color-soil_moisture_percent)" stopOpacity={0.8}/>
+                              <stop offset="95%" stopColor="var(--color-soil_moisture_percent)" stopOpacity={0}/>
+                          </linearGradient>
+                       </defs>
+                       <CartesianGrid strokeDasharray="3 3" />
+                       <XAxis dataKey="datetime" tickFormatter={(time) => format(new Date(time), 'HH:mm')} />
+                       <YAxis unit="%" />
+                       <Tooltip content={<ChartTooltipContent />} />
+                       <Legend content={<ChartLegendContent />} />
+                       <Area type="monotone" dataKey="soil_moisture_percent" name="Soil Moisture %" stroke="var(--color-soil_moisture_percent)" fill="url(#colorSoil)" />
+                   </AreaChart>
+                </ChartContainer>
              </CardContent>
          </Card>
       </div>
